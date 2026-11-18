@@ -5,6 +5,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
 }
 
@@ -20,6 +22,7 @@
   height: 14px;
   border-radius: 50%;
   background: linear-gradient(135deg, #4ade80, #38bdf8);
+  flex-shrink: 0;
 }
 
 .sage-brand h1 {
@@ -31,14 +34,15 @@
 .sage-nav-links {
   display: flex;
   align-items: center;
-  gap: 0.85rem;
+  flex-wrap: wrap;
+  gap: 0.6rem;
 }
 
 .nav-link-btn {
   background: transparent;
   color: #e2e8f0;
   border: 1px solid transparent;
-  padding: 0.45rem 0.95rem;
+  padding: 0.45rem 0.9rem;
   border-radius: 8px;
   font-size: 0.88rem;
   font-weight: 600;
@@ -47,6 +51,7 @@
   align-items: center;
   gap: 0.4rem;
   transition: all 0.2s;
+  white-space: nowrap;
 }
 
 .nav-link-btn:hover {
@@ -64,14 +69,38 @@
   background-color: #dc2626;
   color: #ffffff;
   border: none;
-  padding: 0.48rem 1.05rem;
+  padding: 0.48rem 1rem;
   border-radius: 8px;
   font-size: 0.88rem;
   font-weight: 600;
   cursor: pointer;
   transition: background-color 0.2s;
+  white-space: nowrap;
 }
 
 .nav-logout-btn:hover {
   background-color: #b91c1c;
+}
+
+@media (max-width: 600px) {
+  .sage-navbar {
+    padding: 0.85rem 1rem;
+    justify-content: center;
+  }
+
+  .sage-brand {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .sage-nav-links {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .nav-link-btn,
+  .nav-logout-btn {
+    font-size: 0.82rem;
+    padding: 0.42rem 0.75rem;
+  }
 }

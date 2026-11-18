@@ -21,6 +21,33 @@ const AdminUsers = () => {
   const [submitting, setSubmitting] = useState(false);
   const [message, setMessage] = useState({ type: "", text: "" });
 
+  // جلب بيانات المستخدم الحالي المسجل دخوله
+  const currentUser = JSON.parse(
+    localStorage.getItem("sage_user") ||
+      sessionStorage.getItem("sage_user") ||
+      "{}"
+  );
+
+  // دالة للتحقق هل الحساب هو Admin أم User عادي
+  const isAdminAccount = (user) => {
+    const roleField = user.role || user.roles || user.userRole || "";
+    const hasAdminRole =
+      (Array.isArray(roleField) &&
+        roleField.some((r) => String(r).toLowerCase().includes("admin"))) ||
+      (typeof roleField === "string" &&
+        roleField.toLowerCase().includes("admin"));
+
+    const isCurrentLoggedInAdmin =
+      currentUser.email &&
+      user.email &&
+      currentUser.email.toLowerCase() === user.email.toLowerCase();
+
+    const hasAdminEmail =
+      user.email && user.email.toLowerCase().includes("admin");
+
+    return hasAdminRole || isCurrentLoggedInAdmin || hasAdminEmail;
+  };
+
   const getToken = useCallback(
     () =>
       localStorage.getItem("sage_token") || sessionStorage.getItem("sage_token"),
@@ -118,12 +145,18 @@ const AdminUsers = () => {
     }
   };
 
-  const handleDeleteUser = async (id) => {
+  const handleDeleteUser = async (user) => {
+    // منع حذف حساب الأدمن تماماً
+    if (isAdminAccount(user)) {
+      setMessage({ type: "error", text: "لا يمكن حذف حساب الأدمن!" });
+      return;
+    }
+
     if (!window.confirm("هل أنت متأكد من حذف هذا المستخدم؟")) return;
 
     try {
       const response = await fetch(
-        `${BASE_URL}/api/Admin/Users/DeleteUser/${id}`,
+        `${BASE_URL}/api/Admin/Users/DeleteUser/${user.id}`,
         {
           method: "DELETE",
           headers: getAuthHeaders(),
@@ -134,7 +167,7 @@ const AdminUsers = () => {
         throw new Error("فشل حذف المستخدم");
       }
 
-      setUsers((prev) => prev.filter((u) => u.id !== id));
+      setUsers((prev) => prev.filter((u) => u.id !== user.id));
       setMessage({ type: "success", text: "تم حذف المستخدم بنجاح" });
     } catch (err) {
       setMessage({ type: "error", text: err.message });
@@ -143,7 +176,6 @@ const AdminUsers = () => {
 
   return (
     <div className="admin-container">
-      {/* الشريط العلوي الموحد ويشمل زر Profile */}
       <Navbar />
 
       <main className="admin-content">
@@ -256,27 +288,34 @@ const AdminUsers = () => {
                     </tr>
                   </thead>
                   <tbody>
-                    {users.map((user, index) => (
-                      <tr key={user.id || index}>
-                        <td>
-                          {user.firstName || user.fullName || ""}{" "}
-                          {user.lastName || ""}
-                        </td>
-                        <td>{user.email}</td>
-                        <td>{user.address || "—"}</td>
-                        <td>
-                          {user.id && (
-                            <button
-                              type="button"
-                              className="delete-btn"
-                              onClick={() => handleDeleteUser(user.id)}
-                            >
-                              Delete
-                            </button>
-                          )}
-                        </td>
-                      </tr>
-                    ))}
+                    {users.map((user, index) => {
+                      const protectedAdmin = isAdminAccount(user);
+                      return (
+                        <tr key={user.id || index}>
+                          <td>
+                            {user.firstName || user.fullName || ""}{" "}
+                            {user.lastName || ""}
+                          </td>
+                          <td>{user.email}</td>
+                          <td>{user.address || "—"}</td>
+                          <td>
+                            {protectedAdmin ? (
+                              <span className="admin-badge">Admin</span>
+                            ) : (
+                              user.id && (
+                                <button
+                                  type="button"
+                                  className="delete-btn"
+                                  onClick={() => handleDeleteUser(user)}
+                                >
+                                  Delete
+                                </button>
+                              )
+                            )}
+                          </td>
+                        </tr>
+                      );
+                    })}
                   </tbody>
                 </table>
               </div>
