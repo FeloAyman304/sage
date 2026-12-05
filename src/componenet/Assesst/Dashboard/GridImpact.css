@@ -1,0 +1,252 @@
+/* ===== Grid Impact =====
+   Scoped under .gi-page so it doesn't affect other pages. */
+
+.gi-page {
+  --gi-navy: #1e2f55;
+  --gi-muted: #64748b;
+  --gi-green: #22b573;
+  --gi-teal: #1e8a8a;
+  --gi-orange: #e0a15a;
+  --gi-shadow: 0 1px 4px rgba(15, 36, 71, 0.08);
+}
+
+/* ---------- Plain header ---------- */
+.gi-page .page-header-row {
+  min-height: 0;
+  margin: 0;
+  padding: 14px 18px 12px;
+  background: none;
+  color: var(--gi-navy);
+  overflow: visible;
+}
+
+.gi-page .page-title {
+  margin: 0 0 4px;
+  font-size: 22px;
+  font-weight: 700;
+  color: #14284b;
+}
+
+.gi-page .page-subtitle {
+  margin: 0;
+  font-size: 13px;
+  color: var(--gi-muted);
+}
+
+/* ---------- Cards ---------- */
+.gi-card {
+  margin: 0 16px 16px;
+  padding: 14px 14px 18px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: var(--gi-shadow);
+}
+
+.gi-card-title {
+  margin: 0 0 8px;
+  font-size: 20px;
+  font-weight: 700;
+  color: #14284b;
+}
+
+.gi-card-title.sm {
+  margin: 0 0 18px;
+  font-size: 17px;
+}
+
+/* ---------- Peak load chart ---------- */
+.gi-legend {
+  display: flex;
+  justify-content: center;
+  gap: 80px;
+  margin: 6px 0 22px;
+  font-size: 15px;
+  color: var(--gi-navy);
+}
+
+.gi-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.gi-swatch {
+  display: inline-block;
+  width: 18px;
+  height: 14px;
+  border-radius: 2px;
+}
+
+.sw-gray { background: #b6c2dc; }
+.sw-blue { background: #2f80ed; }
+
+.gi-chart-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 50px;
+  flex-wrap: wrap;
+}
+
+.gi-chart {
+  position: relative;
+  flex: 0 1 380px;
+  width: 100%;
+  max-width: 380px;
+  height: 170px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  border-bottom: 2px solid #d5dce8;
+  background:
+    linear-gradient(#e8eef5, #e8eef5) 0 0 / 100% 1px no-repeat,
+    linear-gradient(#e8eef5, #e8eef5) 0 56px / 100% 1px no-repeat,
+    linear-gradient(#e8eef5, #e8eef5) 0 112px / 100% 1px no-repeat;
+}
+
+.gi-bar-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 116px;
+}
+
+.gi-bar-top {
+  font-size: 17px;
+  font-weight: 700;
+  color: #2a3a5e;
+}
+
+.gi-bar-top.text-blue { color: #1f5fc4; }
+
+.gi-bar-col {
+  width: 100%;
+  border-radius: 2px 2px 0 0;
+}
+
+.bar-gray { background: linear-gradient(180deg, #a3b1d1 0%, #c9d3e6 100%); }
+.bar-blue { background: linear-gradient(180deg, #4a9af0 0%, #2670d8 100%); }
+
+.gi-drop-badge {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--gi-green);
+  white-space: nowrap;
+}
+
+/* ---------- Bottom row ---------- */
+.gi-bottom-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 14px;
+  margin: 0 16px 24px;
+  align-items: start;
+}
+
+.gi-bottom-grid .gi-card {
+  margin: 0;
+}
+
+.gi-metrics-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.gi-metric-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.gi-metric-icon {
+  flex: 0 0 30px;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #daf1ef;
+  font-size: 15px;
+}
+
+.gi-metric-name {
+  flex: 1;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--gi-navy);
+}
+
+.gi-metric-val {
+  min-width: 56px;
+  text-align: right;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--gi-teal);
+}
+
+.gi-metric-arrow {
+  width: 18px;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--gi-orange);
+}
+
+/* ---------- Summary image card ---------- */
+.gi-summary-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 160px;
+  padding: 18px;
+  border-radius: 10px;
+  text-align: center;
+  color: #fff;
+  overflow: hidden;
+  box-shadow: var(--gi-shadow);
+  background-color: #2f6fd0;
+  background-size: cover;
+  background-position: center;
+  /* placeholder, replaced when SUMMARY_IMAGE is set */
+  background-image: linear-gradient(160deg, #4b8fe8 0%, #2a63c0 60%, #1c3f86 100%);
+}
+
+.gi-summary-card.has-image::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(30, 80, 170, 0.55);
+}
+
+.gi-summary-card > * { position: relative; }
+
+.gi-leaf {
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #2fb36f;
+  font-size: 17px;
+}
+
+.gi-summary-card p {
+  margin: 0;
+  max-width: 190px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .gi-bottom-grid { grid-template-columns: 1fr; }
+  .gi-legend { gap: 24px; }
+}

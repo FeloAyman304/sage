@@ -1,0 +1,214 @@
+/* ===== Hydrogen Station =====
+   Scoped under .h2-page so it doesn't affect other pages. */
+
+.h2-page {
+  --h2-navy: #14284b;
+  --h2-muted: #64748b;
+  --h2-green: #1fa971;
+  --h2-ring: #2bb88a;
+  --h2-ring-track: #c9eadb;
+  --h2-shadow: 0 1px 4px rgba(15, 36, 71, 0.08);
+}
+
+/* ---------- Plain header ---------- */
+.h2-page .page-header-row {
+  min-height: 0;
+  margin: 0;
+  padding: 14px 16px 12px;
+  background: none;
+  color: var(--h2-navy);
+  overflow: visible;
+}
+
+.h2-page .page-title {
+  margin: 0 0 4px;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--h2-navy);
+}
+
+.h2-page .page-subtitle {
+  margin: 0;
+  font-size: 13px;
+  color: var(--h2-muted);
+}
+
+.h2-online-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 22px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--h2-green);
+  background: #dff4e8;
+  border-radius: 8px;
+}
+
+.h2-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--h2-green);
+  display: inline-block;
+}
+
+/* ---------- Cards ---------- */
+.h2-card {
+  margin: 0 16px 16px;
+  padding: 16px 14px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: var(--h2-shadow);
+}
+
+/* ---------- Top card: gauge + status list ---------- */
+.h2-top-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 20px;
+  padding: 24px 20px;
+}
+
+.h2-gauge-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+.h2-ring {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  background: conic-gradient(var(--h2-ring) 0 78%, var(--h2-ring-track) 78% 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.h2-ring-inner {
+  width: 102px;
+  height: 102px;
+  border-radius: 50%;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.h2-ring-inner strong {
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--h2-navy);
+}
+
+.h2-ring-inner span {
+  margin-top: 2px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--h2-navy);
+}
+
+.h2-status-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.h2-status-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.h2-status-icon {
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 16px;
+}
+
+.ic-green { background: #dff4e8; }
+.ic-blue  { background: #e3eefc; }
+
+.h2-status-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.h2-status-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--h2-navy);
+}
+
+.h2-status-val {
+  font-size: 12px;
+  color: var(--h2-muted);
+}
+
+.h2-status-val.on {
+  color: var(--h2-green);
+  font-weight: 500;
+}
+
+/* ---------- Chart ---------- */
+.h2-chart-title {
+  margin: 0 0 8px 10px;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--h2-navy);
+}
+
+.h2-svg-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.h2-svg {
+  display: block;
+  width: 100%;
+  min-width: 460px;
+  height: auto;
+}
+
+/* ---------- Bottom banner ---------- */
+.h2-ok-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 0 16px 24px;
+  padding: 14px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--h2-green);
+  background: #e0f5ea;
+  border-radius: 8px;
+}
+
+.h2-ok-check {
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--h2-green);
+  color: #fff;
+  font-size: 13px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 760px) {
+  .h2-top-card { grid-template-columns: 1fr; }
+  .h2-status-list { padding: 0 8px; }
+}

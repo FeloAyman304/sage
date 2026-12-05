@@ -1,0 +1,194 @@
+/* ===== Load Shedding =====
+   Scoped under .ls-page so it doesn't affect other pages. */
+
+.ls-page {
+  --ls-navy: #1e2f55;
+  --ls-muted: #64748b;
+  --ls-shadow: 0 1px 4px rgba(15, 36, 71, 0.08);
+}
+
+/* ---------- Plain header ---------- */
+.ls-page .page-header-row {
+  min-height: 0;
+  margin: 0;
+  padding: 14px 18px 12px;
+  background: none;
+  color: var(--ls-navy);
+  overflow: visible;
+}
+
+.ls-page .page-title {
+  margin: 0 0 4px;
+  font-size: 22px;
+  font-weight: 700;
+  color: #14284b;
+}
+
+.ls-page .page-subtitle {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ls-muted);
+}
+
+.ls-select {
+  appearance: none;
+  -webkit-appearance: none;
+  min-width: 182px;
+  padding: 11px 40px 11px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ls-navy);
+  background-color: #fff;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%231e2f55' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  border: 1px solid #e8eef5;
+  border-radius: 8px;
+  box-shadow: var(--ls-shadow);
+  cursor: pointer;
+  outline: none;
+}
+
+/* ---------- Cards ---------- */
+.ls-card {
+  margin: 0 16px 14px;
+  padding: 18px 14px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: var(--ls-shadow);
+}
+
+/* ---------- Critical loads ---------- */
+.ls-card-title {
+  margin: 0 0 18px 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #14284b;
+}
+
+.ls-critical-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.critical-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding-left: 4px;
+}
+
+.crit-check {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #d9edf6;
+  color: #2a8fb8;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.crit-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ls-navy);
+}
+
+/* ---------- Shedding plan ---------- */
+.ls-plan-card {
+  min-height: 250px;
+  padding-bottom: 40px;
+}
+
+.ls-plan-title {
+  margin: 0 0 16px 0;
+  font-size: 22px;
+  font-weight: 700;
+  color: #14284b;
+}
+
+.ls-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.ls-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--ls-navy);
+}
+
+.ls-table thead tr { background: #eaf0f9; }
+
+.ls-table th {
+  padding: 14px 14px;
+  font-size: 16px;
+  font-weight: 500;
+  text-align: left;
+}
+
+.ls-table td {
+  padding: 18px 14px;
+  font-size: 16px;
+  font-weight: 600;
+  text-align: left;
+  border-bottom: 1px solid #edf1f6;
+}
+
+.ls-table tbody tr:last-child td { border-bottom: none; }
+
+.ls-table th:nth-child(1),
+.ls-table td:nth-child(1) { width: 32%; }
+
+.ls-table th:nth-child(2),
+.ls-table td:nth-child(2) { width: 36%; }
+
+.ls-table th:nth-child(3),
+.ls-table td:nth-child(3) { width: 32%; }
+
+.ls-table td:nth-child(3) {
+  padding-left: 80px;
+  font-weight: 700;
+}
+
+/* ---------- Warning banner ---------- */
+.ls-warning-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 0 16px 24px;
+  padding: 18px 20px;
+  background: #fde8ea;
+  border-radius: 8px;
+  color: #c0415a;
+}
+
+.ls-warning-banner svg {
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+}
+
+.ls-warning-banner strong {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .ls-critical-grid { grid-template-columns: repeat(2, 1fr); }
+  .ls-table td:nth-child(3) { padding-left: 14px; }
+}
+
+@media (max-width: 520px) {
+  .ls-critical-grid { grid-template-columns: 1fr; }
+  .ls-table th,
+  .ls-table td { font-size: 14px; padding: 12px 8px; }
+}

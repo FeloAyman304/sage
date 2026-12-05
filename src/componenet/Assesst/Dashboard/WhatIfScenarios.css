@@ -1,0 +1,253 @@
+/* ===== What-If Scenarios =====
+   Scoped under .wi-page so it doesn't affect other pages. */
+
+.wi-page {
+  --wi-navy: #1e2f55;
+  --wi-muted: #64748b;
+  --wi-blue: #1f6fd6;
+  --wi-green: #1fa971;
+  --wi-shadow: 0 1px 4px rgba(15, 36, 71, 0.08);
+}
+
+/* ---------- Plain header ---------- */
+.wi-page .page-header-row {
+  min-height: 0;
+  margin: 0;
+  padding: 14px 18px 12px;
+  background: none;
+  color: var(--wi-navy);
+  overflow: visible;
+}
+
+.wi-page .page-title {
+  margin: 0 0 4px;
+  font-size: 22px;
+  font-weight: 700;
+  color: #14284b;
+}
+
+.wi-page .page-subtitle {
+  margin: 0;
+  font-size: 13px;
+  color: var(--wi-muted);
+}
+
+/* ---------- Preset tabs ---------- */
+.wi-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 6px 18px 14px;
+  padding-left: 14px;
+}
+
+.wi-tab {
+  min-width: 124px;
+  padding: 11px 20px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--wi-muted);
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  border-radius: 6px 6px 0 0;
+  cursor: pointer;
+}
+
+.wi-tab:hover { color: var(--wi-blue); }
+
+.wi-tab.active {
+  color: var(--wi-blue);
+  font-weight: 700;
+  background: #e3eefc;
+  border-bottom-color: var(--wi-blue);
+}
+
+/* ---------- Cards ---------- */
+.wi-card {
+  margin: 0 16px 14px;
+  padding: 14px 14px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: var(--wi-shadow);
+}
+
+/* ---------- Slider ---------- */
+.wi-slider-row {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.wi-slider-label {
+  flex: 0 0 auto;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--wi-navy);
+}
+
+.wi-slider-value {
+  flex: 0 0 auto;
+  min-width: 56px;
+  text-align: right;
+  font-size: 13px;
+  color: var(--wi-navy);
+}
+
+.wi-slider-row input[type="range"] {
+  flex: 1;
+  min-width: 160px;
+  height: 6px;
+  border-radius: 6px;
+  outline: none;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  background: linear-gradient(
+    to right,
+    var(--wi-blue) 0,
+    var(--wi-blue) var(--fill, 50%),
+    #dfe7f2 var(--fill, 50%),
+    #dfe7f2 100%
+  );
+}
+
+.wi-slider-row input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid var(--wi-blue);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+.wi-slider-row input[type="range"]::-moz-range-thumb {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid var(--wi-blue);
+}
+
+/* ---------- Chart ---------- */
+.wi-chart-top {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 36px;
+  margin-bottom: 4px;
+}
+
+.wi-chart-top h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: #14284b;
+}
+
+.wi-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 30px;
+  font-size: 11px;
+  color: var(--wi-navy);
+}
+
+.wi-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.wi-dot {
+  display: inline-block;
+  width: 12px;
+  height: 6px;
+  border-radius: 3px;
+}
+
+.base-d { background: #2f6fd0; }
+.h2-d   { background: #2fb39a; }
+.both-d { background: #e8c43c; }
+
+.wi-svg-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.wi-svg {
+  display: block;
+  width: 100%;
+  min-width: 440px;
+  height: auto;
+}
+
+/* ---------- Key benefits ---------- */
+.wi-benefits {
+  margin: 14px 18px 24px;
+  padding: 0 4px;
+}
+
+.wi-benefits-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.wi-benefits-top h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: #14284b;
+}
+
+.wi-run-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 190px;
+  padding: 14px 22px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--wi-blue);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.wi-run-btn:hover { background: #1a5fc0; }
+
+.benefit-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.benefit-item {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.benefit-val {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--wi-green);
+}
+
+.benefit-label {
+  font-size: 13px;
+  color: var(--wi-navy);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 700px) {
+  .wi-slider-row { flex-wrap: wrap; gap: 12px 20px; }
+  .wi-benefits-top { flex-direction: column; align-items: flex-start; }
+  .benefit-list { grid-template-columns: 1fr; }
+}

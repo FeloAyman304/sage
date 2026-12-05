@@ -1,0 +1,256 @@
+/* ===== Demand Forecast page =====
+   Shared classes (.page-header-row, .page-title, .page-subtitle, .white-card,
+   .text-green) come from Overview.css. They are repeated here as a safety net. */
+
+:root {
+  --df-navy: #0f2447;
+  --df-muted: #64748b;
+  --df-blue: #2f80ed;
+  --df-soft-blue: #e3eefc;
+  --df-shadow: 0 1px 4px rgba(15, 36, 71, 0.08);
+}
+
+.text-red { color: #dc2626; }
+
+/* ---------- Header select ---------- */
+.df-range-select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 12px 40px 12px 18px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--df-navy);
+  background-color: #fff;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%230f2447' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  border: none;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  cursor: pointer;
+  outline: none;
+}
+
+/* ---------- Layout ---------- */
+.df-top-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr);
+  gap: 18px;
+  padding: 0 16px 24px;
+  align-items: start;
+}
+
+.df-left-col,
+.df-right-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.df-top-grid .white-card {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: var(--df-shadow);
+  padding: 16px 14px;
+}
+
+.df-top-grid h3 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--df-navy);
+}
+
+/* ---------- Chart ---------- */
+.df-chart-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.df-legend {
+  display: flex;
+  gap: 18px;
+  margin-right: 20px;
+  font-size: 14px;
+  color: var(--df-muted);
+}
+
+.df-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.solid-line-tag {
+  display: inline-block;
+  width: 20px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--df-blue);
+}
+
+.dashed-line-tag {
+  display: inline-block;
+  width: 20px;
+  height: 0;
+  border-top: 3px dotted #8fb4ea;
+}
+
+.df-svg-wrap { width: 100%; }
+
+.df-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- Key insights ---------- */
+.df-insights-card {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.insight-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.insight-icon {
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--df-soft-blue);
+  font-size: 20px;
+}
+
+.insight-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--df-navy);
+}
+
+.insight-text p {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--df-navy);
+}
+
+.insight-big-val {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--df-navy);
+}
+
+.insight-time {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--df-muted);
+}
+
+/* recommendation */
+.insight-rec-box {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 14px;
+  background: #e8f1fd;
+  border-radius: 10px;
+}
+
+.rec-icon {
+  font-size: 36px;
+  line-height: 1;
+}
+
+.insight-rec-box strong {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #1d63c4;
+}
+
+.insight-rec-box p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--df-navy);
+}
+
+/* ---------- Forecast factors ---------- */
+.df-factors-card h3 { margin-bottom: 18px; }
+
+.df-factors-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.factor-pill-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+}
+
+.factor-pill-box:first-child { padding-left: 0; }
+
+.factor-pill-box + .factor-pill-box {
+  border-left: 1px solid #e2e8f0;
+}
+
+.factor-icon {
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 18px;
+}
+
+.factor-icon.f-amber { background: #fdf0c9; }
+.factor-icon.f-teal  { background: #dcf3ee; }
+.factor-icon.f-blue  { background: var(--df-soft-blue); }
+
+.factor-pill-box > div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.factor-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--df-navy);
+}
+
+.factor-val {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--df-navy);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1100px) {
+  .df-top-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 600px) {
+  .df-factors-grid { grid-template-columns: 1fr; gap: 14px; }
+  .factor-pill-box + .factor-pill-box { border-left: none; padding-left: 0; }
+}
