@@ -1,46 +1,29 @@
 import React from "react";
 import { useNavigate, useLocation } from "react-router-dom";
+import {
+  getToken,
+  getUserRole,
+  getStoredUser,
+  clearAuthStorage,
+} from "../../../utils/auth";
 import "./Navbar.css";
 
 const BASE_URL = "https://sage.runasp.net";
-
-const parseJwt = (token) => {
-  try {
-    const base64Url = token.split(".")[1];
-    const base64 = base64Url.replace(/-/g, "+").replace(/_/g, "/");
-    return JSON.parse(window.atob(base64));
-  } catch (e) {
-    return null;
-  }
-};
 
 const Navbar = () => {
   const navigate = useNavigate();
   const location = useLocation();
 
-  const token =
-    localStorage.getItem("sage_token") || sessionStorage.getItem("sage_token");
-  const savedUser = JSON.parse(
-    localStorage.getItem("sage_user") ||
-      sessionStorage.getItem("sage_user") ||
-      "{}"
-  );
+  const token = getToken();
+  const savedUser = getStoredUser() || {};
 
-  // التحقق هل المستخدم الحالي Admin لإظهار رابط لوحة الأدمن له
-  const decoded = token ? parseJwt(token) : {};
-  const roleClaim =
-    savedUser.role ||
-    savedUser.roles ||
-    decoded?.role ||
-    decoded?.["http://schemas.microsoft.com/ws/2008/06/identity/claims/role"] ||
-    "";
+  // استخراج الـ role من التوكن أو بيانات المستخدم المخزنة بدون فحص الإيميل
+  const roleFromToken = getUserRole();
+  const roleClaim = roleFromToken || savedUser.role || savedUser.roles || "";
 
-  const isAdmin =
-    (Array.isArray(roleClaim) &&
-      roleClaim.some((r) => r.toLowerCase().includes("admin"))) ||
-    (typeof roleClaim === "string" &&
-      roleClaim.toLowerCase().includes("admin")) ||
-    (savedUser.email && savedUser.email.toLowerCase().includes("admin"));
+  const isAdmin = Array.isArray(roleClaim)
+    ? roleClaim.some((r) => String(r).toLowerCase().includes("admin"))
+    : String(roleClaim).toLowerCase().includes("admin");
 
   const handleLogout = async () => {
     try {
@@ -53,10 +36,7 @@ const Navbar = () => {
       });
     } catch (_) {
     } finally {
-      localStorage.removeItem("sage_token");
-      localStorage.removeItem("sage_user");
-      sessionStorage.removeItem("sage_token");
-      sessionStorage.removeItem("sage_user");
+      clearAuthStorage();
       navigate("/login");
     }
   };

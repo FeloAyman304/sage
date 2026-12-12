@@ -5,6 +5,7 @@ import Login from "./componenet/Assesst/Login/Login";
 import AdminUsers from "./componenet/Assesst/Admin/AdminUsers";
 import Dashboard from "./componenet/Assesst/Dashboard/Dashboard";
 import Profile from "./componenet/Assesst/Profile/Profile";
+import PrivateRoute from "./componenet/Assesst/PrivateRoute";
 
 function App() {
   return (
@@ -12,9 +13,34 @@ function App() {
       <Routes>
         <Route path="/" element={<Login />} />
         <Route path="/login" element={<Login />} />
-        <Route path="/admin" element={<AdminUsers />} />
-        <Route path="/dashboard" element={<Dashboard />} />
-        <Route path="/profile" element={<Profile />} />
+
+        <Route
+          path="/admin"
+          element={
+            <PrivateRoute allowedRoles={["SuperAdmin", "Admin"]}>
+              <AdminUsers />
+            </PrivateRoute>
+          }
+        />
+
+        <Route
+          path="/dashboard"
+          element={
+            <PrivateRoute>
+              <Dashboard />
+            </PrivateRoute>
+          }
+        />
+
+        <Route
+          path="/profile"
+          element={
+            <PrivateRoute>
+              <Profile />
+            </PrivateRoute>
+          }
+        />
+
         <Route path="*" element={<Navigate to="/login" replace />} />
       </Routes>
     </BrowserRouter>

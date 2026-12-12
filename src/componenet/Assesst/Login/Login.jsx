@@ -1,18 +1,9 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { getUserRole, clearAuthStorage } from "../../../utils/auth";
 import "./Login.css";
 
 const BASE_URL = "https://sage.runasp.net";
-
-const parseJwt = (token) => {
-  try {
-    const base64Url = token.split(".")[1];
-    const base64 = base64Url.replace(/-/g, "+").replace(/_/g, "/");
-    return JSON.parse(window.atob(base64));
-  } catch (e) {
-    return null;
-  }
-};
 
 const Login = () => {
   const [email, setEmail] = useState("");
@@ -47,27 +38,24 @@ const Login = () => {
       }
 
       const token = data.token || data.accessToken || data.data?.token || "";
-      const storage = rememberMe ? localStorage : sessionStorage;
-
-      if (token) {
-        storage.setItem("sage_token", token);
+      if (!token) {
+        throw new Error("لم يتم استلام رمز الدخول (Token) من السيرفر");
       }
+
+      // مسح أي بيانات جلسة سابقة قبل التخزين الجديد
+      clearAuthStorage();
+
+      const storage = rememberMe ? localStorage : sessionStorage;
+      storage.setItem("sage_token", token);
       storage.setItem("sage_user", JSON.stringify(data));
 
-      const decoded = token ? parseJwt(token) : {};
-      const roleClaim =
-        data.role ||
-        data.roles ||
-        decoded?.role ||
-        decoded?.["http://schemas.microsoft.com/ws/2008/06/identity/claims/role"] ||
-        "";
+      // استخراج الـ role من التوكن أو بيانات الاستجابة فقط (بدون فحص الإيميل)
+      const roleFromToken = getUserRole();
+      const rawRole = roleFromToken || data.role || data.roles || "";
 
-      const isAdmin =
-        (Array.isArray(roleClaim) &&
-          roleClaim.some((r) => r.toLowerCase().includes("admin"))) ||
-        (typeof roleClaim === "string" &&
-          roleClaim.toLowerCase().includes("admin")) ||
-        email.toLowerCase().includes("admin");
+      const isAdmin = Array.isArray(rawRole)
+        ? rawRole.some((r) => String(r).toLowerCase().includes("admin"))
+        : String(rawRole).toLowerCase().includes("admin");
 
       if (isAdmin) {
         navigate("/admin");

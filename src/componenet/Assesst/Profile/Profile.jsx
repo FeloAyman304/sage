@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import Navbar from "../Navbar/Navbar";
+import { getToken, getStoredUser, clearAuthStorage } from "../../../utils/auth";
 import "./Profile.css";
 
 const BASE_URL = "https://sage.runasp.net";
@@ -8,7 +9,6 @@ const BASE_URL = "https://sage.runasp.net";
 const Profile = () => {
   const navigate = useNavigate();
 
-  // بيانات البروفايل حسب UpdateProfileDTO
   const [profileData, setProfileData] = useState({
     firstName: "",
     lastName: "",
@@ -16,7 +16,6 @@ const Profile = () => {
     phoneNumber: "",
   });
 
-  // بيانات تغيير كلمة المرور حسب ChangePasswordDTO
   const [passwordData, setPasswordData] = useState({
     currentPassword: "",
     newPassword: "",
@@ -31,21 +30,14 @@ const Profile = () => {
 
   const [message, setMessage] = useState({ type: "", text: "" });
 
-  const getToken = useCallback(
-    () =>
-      localStorage.getItem("sage_token") || sessionStorage.getItem("sage_token"),
-    []
-  );
-
   const getAuthHeaders = useCallback(() => {
     const token = getToken();
     return {
       "Content-Type": "application/json",
       ...(token ? { Authorization: `Bearer ${token}` } : {}),
     };
-  }, [getToken]);
+  }, []);
 
-  // جلب بيانات البروفايل عند فتح الصفحة
   const fetchProfile = useCallback(async () => {
     setLoadingProfile(true);
     try {
@@ -55,6 +47,7 @@ const Profile = () => {
       });
 
       if (response.status === 401 || response.status === 403) {
+        clearAuthStorage();
         navigate("/login");
         return;
       }
@@ -87,7 +80,6 @@ const Profile = () => {
     setPasswordData({ ...passwordData, [e.target.name]: e.target.value });
   };
 
-  // تحديث البيانات الشخصية
   const handleUpdateProfile = async (e) => {
     e.preventDefault();
     setMessage({ type: "", text: "" });
@@ -121,6 +113,15 @@ const Profile = () => {
         );
       }
 
+      // تحديث بيانات المستخدم المخزنة محلياً لو موجودة
+      const stored = getStoredUser();
+      if (stored) {
+        const storage = localStorage.getItem("sage_user")
+          ? localStorage
+          : sessionStorage;
+        storage.setItem("sage_user", JSON.stringify({ ...stored, ...payload }));
+      }
+
       setMessage({ type: "success", text: "تم تحديث بيانات البروفايل بنجاح!" });
     } catch (err) {
       setMessage({ type: "error", text: err.message });
@@ -129,7 +130,6 @@ const Profile = () => {
     }
   };
 
-  // تغيير كلمة المرور
   const handleChangePassword = async (e) => {
     e.preventDefault();
     setMessage({ type: "", text: "" });
@@ -171,7 +171,6 @@ const Profile = () => {
 
   return (
     <div className="profile-container">
-      {/* الشريط العلوي الموحد */}
       <Navbar />
 
       <main className="profile-content">
@@ -183,7 +182,6 @@ const Profile = () => {
           <div className="loading-card">Loading profile information...</div>
         ) : (
           <>
-            {/* كارت ملخص الحساب */}
             <div className="profile-header-card">
               <div className="avatar-circle">{initials || "U"}</div>
               <div className="profile-summary">
@@ -195,7 +193,6 @@ const Profile = () => {
             </div>
 
             <div className="profile-grid">
-              {/* نموذج تعديل البيانات الشخصية */}
               <section className="profile-card">
                 <h3>Personal Information</h3>
                 <p className="card-sub">Update your account details</p>
@@ -257,7 +254,6 @@ const Profile = () => {
                 </form>
               </section>
 
-              {/* نموذج تغيير كلمة المرور */}
               <section className="profile-card">
                 <h3>Change Password</h3>
                 <p className="card-sub">

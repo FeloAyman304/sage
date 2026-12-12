@@ -1,6 +1,12 @@
 import React, { useState, useEffect, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import Navbar from "../Navbar/Navbar";
+import {
+  getToken,
+  getStoredUser,
+  parseJwt,
+  clearAuthStorage,
+} from "../../../utils/auth";
 import "./AdminUsers.css";
 
 const BASE_URL = "https://sage.runasp.net";
@@ -21,14 +27,18 @@ const AdminUsers = () => {
   const [submitting, setSubmitting] = useState(false);
   const [message, setMessage] = useState({ type: "", text: "" });
 
-  // جلب بيانات المستخدم الحالي المسجل دخوله
-  const currentUser = JSON.parse(
-    localStorage.getItem("sage_user") ||
-      sessionStorage.getItem("sage_user") ||
-      "{}"
-  );
+  // جلب بيانات المستخدم الحالي بأمان عبر getStoredUser والتوكن
+  const currentUser = getStoredUser() || {};
+  const tokenPayload = parseJwt(getToken()) || {};
+  const currentEmail =
+    currentUser.email ||
+    tokenPayload.email ||
+    tokenPayload[
+      "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress"
+    ] ||
+    "";
 
-  // دالة للتحقق هل الحساب هو Admin أم User عادي
+  // دالة للتحقق هل الحساب هو Admin أم User عادي (بدون فحص نص الإيميل)
   const isAdminAccount = (user) => {
     const roleField = user.role || user.roles || user.userRole || "";
     const hasAdminRole =
@@ -38,21 +48,12 @@ const AdminUsers = () => {
         roleField.toLowerCase().includes("admin"));
 
     const isCurrentLoggedInAdmin =
-      currentUser.email &&
+      currentEmail &&
       user.email &&
-      currentUser.email.toLowerCase() === user.email.toLowerCase();
+      currentEmail.toLowerCase() === user.email.toLowerCase();
 
-    const hasAdminEmail =
-      user.email && user.email.toLowerCase().includes("admin");
-
-    return hasAdminRole || isCurrentLoggedInAdmin || hasAdminEmail;
+    return hasAdminRole || isCurrentLoggedInAdmin;
   };
-
-  const getToken = useCallback(
-    () =>
-      localStorage.getItem("sage_token") || sessionStorage.getItem("sage_token"),
-    []
-  );
 
   const getAuthHeaders = useCallback(() => {
     const token = getToken();
@@ -60,7 +61,7 @@ const AdminUsers = () => {
       "Content-Type": "application/json",
       ...(token ? { Authorization: `Bearer ${token}` } : {}),
     };
-  }, [getToken]);
+  }, []);
 
   const fetchUsers = useCallback(async () => {
     setLoadingUsers(true);
@@ -71,6 +72,7 @@ const AdminUsers = () => {
       });
 
       if (response.status === 401 || response.status === 403) {
+        clearAuthStorage();
         navigate("/login");
         return;
       }
@@ -146,7 +148,6 @@ const AdminUsers = () => {
   };
 
   const handleDeleteUser = async (user) => {
-    // منع حذف حساب الأدمن تماماً
     if (isAdminAccount(user)) {
       setMessage({ type: "error", text: "لا يمكن حذف حساب الأدمن!" });
       return;
